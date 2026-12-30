@@ -16,3 +16,6 @@
 [submodule "external/libdeflate"]
 	path = external/libdeflate
 	url = https://github.com/ebiggers/libdeflate.git
+[submodule "external/quad-wavelet-tree"]
+	path = external/quad-wavelet-tree
+	url = https://github.com/MatteoCeregini/quad-wavelet-tree.git

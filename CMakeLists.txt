@@ -34,10 +34,10 @@ option(MOVE_R_BUILD_MOVE_RB_CLI    "Build the move-rb command line tools" ${PROJ
 option(MOVE_R_BUILD_TOOLS_CLI      "Build the shared command line tools (gen-patterns, gen-repetitive-text, print-data-structures)" ${PROJECT_IS_TOP_LEVEL})
 option(MOVE_R_BUILD_TESTS "Build tests" OFF)
 
-# download the missing submodules: the own components, sparse-map and libdeflate without their submodules (string-utils downloads
-# the libraries it provides)
+# download the missing submodules: the own components, sparse-map, libdeflate and quad-wavelet-tree without their submodules 
+# (string-utils downloads the libraries it provides)
 set(move_r_component_submodules external/move-data-structure external/rlz-ref external/pfp-rlbwt
-  external/sparse-map external/libdeflate)
+  external/sparse-map external/libdeflate external/quad-wavelet-tree)
 
 string_utils_fetch_submodules("${CMAKE_CURRENT_SOURCE_DIR}" PATHS ${move_r_component_submodules})
 
@@ -55,6 +55,10 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/external/sparse-map/" EXCLUDE_FROM
 set(LIBDEFLATE_BUILD_SHARED_LIB OFF CACHE BOOL "" FORCE)
 set(LIBDEFLATE_BUILD_GZIP OFF CACHE BOOL "" FORCE)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/external/libdeflate" EXCLUDE_FROM_ALL)
+
+# quad-wavelet-tree
+add_library(quad_wavelet_tree INTERFACE)
+target_include_directories(quad_wavelet_tree INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/external/quad-wavelet-tree/include/")
 
 # move-data-structure (unless the project that added Move-r already provides it)
 if(NOT TARGET move_data_structure)
@@ -76,7 +80,7 @@ endif()
 # the headers of Move-r without its compiled parts (for programs that only use include/misc and include/data_structures)
 add_library(move_r_headers INTERFACE)
 target_include_directories(move_r_headers INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include/")
-target_link_libraries(move_r_headers INTERFACE string_utils pfp_rlbwt)
+target_link_libraries(move_r_headers INTERFACE string_utils pfp_rlbwt quad_wavelet_tree)
 
 # move-r
 add_library(move_r INTERFACE)
